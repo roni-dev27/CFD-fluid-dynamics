@@ -33,6 +33,6 @@ This repository contains computational fluid dynamics (CFD) results for a 2D air
 - `Report/CFD_Report.pdf`
 
 ## Contact
-For questions or collaboration: [YOUR NAME] — [YOUR_EMAIL_HERE]  
+For questions or collaboration: Ronald Brown — rb084@uark.edu  
 Project page: https://portfolio.uark.edu/aerodesigns/ (or link to your site)
 
