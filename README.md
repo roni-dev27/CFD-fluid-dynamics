@@ -1,38 +1,39 @@
 # WindTunnel‑AeroDesigns — CFD Airfoil Study
 
+![Velocity Contour Preview](Post/velocity_contour.png)
+
 ## Overview
-This repository contains computational fluid dynamics (CFD) results for a 2D airfoil flow study. The goal is to analyze velocity, pressure, and turbulence behavior around the airfoil and provide data for comparison with physical wind‑tunnel tests.
+This repository contains the computational fluid dynamics (CFD) analysis and post-processing datasets for an incompressible 2D airfoil flow study. The objective is to evaluate velocity acceleration, surface pressure distribution, and viscous wake turbulence to establish baseline numerical data for comparison against physical 3D-printed wind tunnel test section experiments.
 
-## Contents
-- `CAD/` — geometry exports and reference drawings (STL/STEP)
-- `Mesh/` — mesh summary and settings
-- `Solver/` — solver input files and boundary condition notes
-- `Post/` — contour images (velocity, pressure, TKE) and probe plots
-- `Data/` — CSV exports from line probes (pressure.csv, velocity.csv)
-- `Report/` — short PDF summarizing setup, results, and conclusions
+---
 
-## Key Results
-- Velocity contours show acceleration over the upper surface with peak velocities near the leading edge.
-- Pressure contours show a low‑pressure region above the airfoil and a high‑pressure region near the leading edge and underside.
-- TKE field highlights wake turbulence and trailing‑edge effects.
-- Probe line plots (CSV) quantify pressure dips and velocity peaks along a defined path.
+## Key Aerodynamic Results
+* **Upper-Surface Flow Acceleration:** Freestream air entering at $U_{\infty} = 4.26\text{ m/s}$ accelerates over the convex upper suction surface, reaching a peak velocity of **$7.324\text{ m/s}$**.
+* **Pressure Differential ($\Delta P$):** Captures a strong vertical pressure gradient ($\Delta P \approx 16.3\text{ Pa}$) established between the leading-edge stagnation point (**$+10\text{ Pa}$**) and the upper suction peak (**$-6.3\text{ Pa}$**).
+* **Boundary Layer & Wake Behavior:** Modeled boundary layer shear yields a maximum Turbulent Kinetic Energy (TKE) peak of **$0.176\text{ m}^2/\text{s}^2$**, confirming attached flow along the chord length with minimal trailing-edge separation.
+* **Line Probe Validation:** Quantified chordwise pressure drops and velocity profiles stored in raw CSV formats for direct numerical comparison.
 
-## How to reproduce
-1. Import geometry from `CAD/` into your solver.
-2. Apply mesh refinement near the airfoil and wake.
-3. Use inlet velocity `U_inf = [specify] m/s`, outlet pressure = 0 Pa, and no‑slip wall on the airfoil.
-4. Run steady RANS with [turbulence model] or LES for higher fidelity.
-5. Export contours and probe CSVs for post‑processing.
+---
 
-## Files to add
-- `Post/velocity_contour.png`
-- `Post/pressure_contour.png`
-- `Post/tke_contour.png`
-- `Data/pressure_probe.csv`
-- `Data/velocity_probe.csv`
-- `Report/CFD_Report.pdf`
+## Computational Methodology & Boundary Conditions
 
-## Contact
-For questions or collaboration: Ronald Brown — rb084@uark.edu  
-Project page: https://portfolio.uark.edu/aerodesigns/ (or link to your site)
+| Parameter | Specification / Value |
+| :--- | :--- |
+| **Solver Type** | Incompressible RANS (Steady-State) |
+| **Turbulence Model** | $k\text{-}\omega\text{ SST}$ (Shear Stress Transport) |
+| **Working Fluid** | Air ($\rho = 1.204\text{ kg/m}^3$, $\nu = 1.529 \times 10^{-5}\text{ m}^2/\text{s}$) |
+| **Inlet Velocity ($U_{\infty}$)** | $4.26\text{ m/s}$ (Uniform) |
+| **Outlet Condition** | Gauge Pressure = $0\text{ Pa}$ |
+| **Domain Geometry** | $120\text{ mm} \times 120\text{ mm}$ cross-section ($450\text{ mm}$ extended outlet domain) |
+| **Wall Condition** | No-Slip Wall on Airfoil Cutout & Enclosure |
 
+---
+
+## Repository Architecture
+```text
+├── CAD/       # Geometry exports, native CAD, and technical drawings (STEP/STL/PDF)
+├── Mesh/      # Mesh summary, inflation layers, and spatial refinement settings
+├── Solver/    # Solver setup parameters, physical models, and boundary condition notes
+├── Post/      # High-resolution rendered contours (Velocity, Static Pressure, TKE)
+├── Data/      # Raw CSV exports from Highcharts line probes (pressure.csv, velocity.csv)
+└── Report/    # Executive engineering report PDF summarizing setup, results, and conclusions
