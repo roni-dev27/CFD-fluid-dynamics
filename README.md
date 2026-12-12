@@ -1,6 +1,6 @@
 # WindTunnel‑AeroDesigns — CFD Airfoil Study
 
-![Velocity Contour Preview]
+!file:///C:/Users/Ronal/OneDrive%20-%20University%20of%20Arkansas/Documents/Wind%20Tunnel%20Portfolio%20Assets/airfoil/velocity%202d%20color%20contour%20-%20Copy%20-%20Copy.png
 
 ## Overview
 This repository contains the computational fluid dynamics (CFD) analysis and post-processing datasets for an incompressible 2D airfoil flow study. The objective is to evaluate velocity acceleration, surface pressure distribution, and viscous wake turbulence to establish baseline numerical data for comparison against physical 3D-printed wind tunnel test section experiments.
